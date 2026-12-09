@@ -43,6 +43,7 @@ body {
 .royal-stage {
   position: relative;
   width: min(94vw, 420px);
+  height: min(94vh, 760px);
   height: min(94dvh, 760px);
   aspect-ratio: 9 / 16;
   overflow: hidden;
@@ -56,7 +57,10 @@ body {
 
 @media (max-width: 500px) {
   .royal-stage {
+    width: 100%;
     width: 100vw;
+    height: 100%;
+    height: 100vh;
     height: 100dvh;
     aspect-ratio: auto;
     border: none;
@@ -457,7 +461,7 @@ body.state-invite .scene-entrance-layer {
 .ka-seal-img {
   position: relative;
   width: 100%;
-  height: 100%;
+  height: auto;
   display: block;
   border-radius: 50%;
   filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.7));
