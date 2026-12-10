@@ -574,6 +574,7 @@
     const continueBtn = $("continue-invite-btn");
     const replayBtn = $("replay-btn");
     const langBtn = $("lang-toggle-btn");
+    const entranceLayer = $("scene-entrance");
     const envelopeCurtain = $("envelopeCurtain");
     const gopuramCamera = $("gopuramCamera");
     const sanctumReveal = $("sanctumReveal");
@@ -616,7 +617,8 @@
       startBgMusic();
       particlesApi.spawnSparkBurst(0.5, 0.52, 42);
 
-      // 1. Purple envelope parts smoothly along its V-cut
+      // 1. Purple envelope parts smoothly along its V-cut (reveal gopuram behind it)
+      if (entranceLayer) entranceLayer.classList.add("is-sequence-active");
       envelopeCurtain.classList.add("is-opening");
 
       schedule(() => {
@@ -656,6 +658,7 @@
       scratchApi.reset();
       $("quill-stage").classList.remove("is-writing");
 
+      if (entranceLayer) entranceLayer.classList.remove("is-sequence-active");
       envelopeCurtain.classList.remove("is-opening", "is-gone");
       gopuramCamera.classList.remove("is-doors-open", "is-zooming");
       sanctumReveal.classList.remove("is-visible");

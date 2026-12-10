@@ -35,7 +35,7 @@ window.WEDDING_CONFIG = {
       groomParentsLabel: "Groom's Parents",
       groomParents: "S.Gnanasekaran - B.Prabavathi",
       brideParentsLabel: "Bride's Parents",
-      brideParents: "A.Ramasami - S.Rajeshwari",
+      brideParents: "A.Ramasamy - S.Rajeshwari",
       invitationPrelude: "Cordially invite you to grace the auspicious wedding ceremony",
       parentsNext: "Scroll for Bride & Groom ↓",
 
