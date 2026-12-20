@@ -506,19 +506,16 @@ body.state-invite .scene-entrance-layer {
   background: radial-gradient(circle at 50% 44%, #5a2c06 0%, #2a1004 58%, #16051b 100%);
   opacity: 0;
   pointer-events: none;
-  filter: blur(8px) brightness(1.65);
   transform: scale(0.96);
   transition:
-    opacity 0.22s ease-out,
-    filter 0.22s ease-out,
-    transform 0.22s ease-out;
-  will-change: opacity, filter, transform;
+    opacity 0.25s ease-out,
+    transform 0.25s ease-out;
+  will-change: opacity, transform;
 }
 
 .sanctum-reveal.is-visible {
   opacity: 1;
   pointer-events: auto;
-  filter: blur(0px) brightness(1);
   transform: scale(1);
 }
 
@@ -753,13 +750,7 @@ body.state-invite .scene-invite-layer {
 .city-symbol-img,
 .city-join-img {
   filter:
-    drop-shadow(1.5px 0 0 #f7cf63)
-    drop-shadow(-1.5px 0 0 #f7cf63)
-    drop-shadow(0 1.5px 0 #f7cf63)
-    drop-shadow(0 -1.5px 0 #f7cf63)
-    drop-shadow(1.2px 1.2px 0 #d99f26)
-    drop-shadow(-1.2px -1.2px 0 #d99f26)
-    drop-shadow(0 0 8px rgba(255, 224, 130, 0.72))
+    drop-shadow(0 0 6px rgba(255, 224, 130, 0.78))
     drop-shadow(0 6px 12px rgba(0, 26, 20, 0.55));
 }
 

@@ -10,7 +10,7 @@ window.WEDDING_CONFIG = {
   mapsUrl: "https://maps.app.goo.gl/fWk3mhfN4jH2AkWk9?g_st=aw",
   pdfUrl: "Wedding_pdf.pdf",
   pdfDownloadName: "Wedding_Invitation.pdf",
-  bgMusicUrl: "Instagram%20Reel.wav",
+  bgMusicUrl: "Instagram%20Reel.mp3",
 
   i18n: {
     en: {

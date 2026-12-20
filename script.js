@@ -8,9 +8,9 @@
   let currentLang = cfg.defaultLang || "en";
   let soundEnabled = true;
 
-  const bgMusic = new Audio(cfg.bgMusicUrl || "Instagram%20Reel.wav");
+  const bgMusic = new Audio(cfg.bgMusicUrl || "Instagram%20Reel.mp3");
   bgMusic.loop = true;
-  bgMusic.preload = "auto";
+  bgMusic.preload = "none";
   bgMusic.volume = 0.9;
   let musicHasStarted = false;
 
@@ -231,8 +231,6 @@
       ctx.moveTo(0, -p.size * 0.85);
       ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.5, p.size * 0.8, p.size * 0.75, 0, p.size * 0.9);
       ctx.bezierCurveTo(-p.size * 0.8, p.size * 0.75, -p.size * 0.9, -p.size * 0.5, 0, -p.size * 0.85);
-      ctx.shadowColor = "rgba(40, 8, 12, 0.28)";
-      ctx.shadowBlur = 4;
       ctx.fillStyle = grad;
       ctx.fill();
       ctx.restore();
@@ -263,21 +261,28 @@
     }
 
     let tickCount = 0;
+    let rafId = null;
 
     function frame() {
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       tickCount++;
 
-      for (const m of motes) {
-        m.x += m.vx;
-        m.y += m.vy;
-        if (m.y < -8) m.y = height + 8;
-        if (m.x < -8) m.x = width + 8;
-        if (m.x > width + 8) m.x = -8;
-        ctx.beginPath();
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
-        ctx.fillStyle = m.color;
-        ctx.fill();
+      if (!document.body.classList.contains("state-envelope")) {
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.y < -8) m.y = height + 8;
+          if (m.x < -8) m.x = width + 8;
+          if (m.x > width + 8) m.x = -8;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = m.color;
+          ctx.fill();
+        }
       }
 
       const darshanActive = document.body.classList.contains("state-darshan");
@@ -314,10 +319,16 @@
         drawSpark(s);
       }
 
-      requestAnimationFrame(frame);
+      rafId = requestAnimationFrame(frame);
     }
 
-    frame();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && !rafId) {
+        rafId = requestAnimationFrame(frame);
+      }
+    });
+
+    rafId = requestAnimationFrame(frame);
     return {
       spawnSparkBurst,
       clearPetals() {
@@ -743,4 +754,17 @@
   applyLanguage(currentLang, scratchApi);
   setupPdfModal();
   setupChoreography(particlesApi, scratchApi, countdownCtrl, quillCtrl);
+
+  window.addEventListener("load", () => {
+    const warmUrls = [
+      "assets/temple-gopuram-frame.webp",
+      "assets/god.webp",
+      "assets/teppakolam-opt.webp",
+    ];
+    warmUrls.forEach((src) => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = src;
+    });
+  }, { once: true });
 })();
