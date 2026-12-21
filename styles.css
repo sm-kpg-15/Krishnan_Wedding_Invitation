@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --gold-light: #fff1c2;
   --gold: #d6af49;
   --gold-deep: #8c6318;
@@ -22,6 +22,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  forced-color-adjust: none;
 }
 
 html,
@@ -31,7 +32,7 @@ body,
 img,
 svg,
 canvas {
-  color-scheme: light dark;
+  color-scheme: dark;
   forced-color-adjust: none;
 }
 
