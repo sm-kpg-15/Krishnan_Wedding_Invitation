@@ -747,12 +747,53 @@
     });
   }
 
+  function setupSamsungDarkTip() {
+    const tip = $("dark-mode-tip");
+    const closeBtn = $("dark-mode-tip-close");
+    const chromeBtn = $("open-chrome-btn");
+    if (!tip) return;
+
+    const isSamsung = /SamsungBrowser/i.test(navigator.userAgent);
+    const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    let dismissed = false;
+    try {
+      dismissed = sessionStorage.getItem("dismissedDarkTip") === "1";
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (isSamsung && isDark && !dismissed) {
+      if (chromeBtn && /^https?:$/i.test(location.protocol)) {
+        const scheme = location.protocol.replace(":", "");
+        chromeBtn.href =
+          `intent://${location.host}${location.pathname}${location.search}` +
+          `#Intent;scheme=${scheme};package=com.android.chrome;` +
+          `S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
+      } else if (chromeBtn) {
+        chromeBtn.hidden = true;
+      }
+      tip.hidden = false;
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        tip.hidden = true;
+        try {
+          sessionStorage.setItem("dismissedDarkTip", "1");
+        } catch {
+          // Ignore storage errors
+        }
+      });
+    }
+  }
+
   const particlesApi = setupStageParticles();
   const countdownCtrl = createCountdownController();
   const scratchApi = setupScratchCard(particlesApi, countdownCtrl);
   const quillCtrl = setupQuillObserver(particlesApi);
   applyLanguage(currentLang, scratchApi);
   setupPdfModal();
+  setupSamsungDarkTip();
   setupChoreography(particlesApi, scratchApi, countdownCtrl, quillCtrl);
 
   window.addEventListener("load", () => {

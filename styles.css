@@ -282,6 +282,68 @@ body {
   touch-action: manipulation;
 }
 
+/* Samsung Internet Dark Mode Popup */
+.dark-mode-tip {
+  position: absolute;
+  left: 12px;
+  right: 56px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(24, 6, 30, 0.96);
+  border: 1px solid rgba(255, 235, 175, 0.62);
+  color: #fff1c2;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.dark-mode-tip[hidden] {
+  display: none;
+}
+
+.dark-mode-tip-text {
+  margin: 0;
+  color: #fff1c2;
+}
+
+.dark-mode-tip-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.dark-mode-chrome-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d6af49, #9f6d17);
+  color: #1f0618;
+  font-weight: 700;
+  font-size: 0.68rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dark-mode-tip-close {
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 235, 175, 0.5);
+  background: transparent;
+  color: #fff1c2;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 #particle-canvas {
   position: absolute;
   inset: 0;
