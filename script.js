@@ -753,7 +753,10 @@
     const chromeBtn = $("open-chrome-btn");
     if (!tip) return;
 
-    const isSamsung = /SamsungBrowser/i.test(navigator.userAgent);
+    const ua = navigator.userAgent || "";
+    const isSamsung = /SamsungBrowser/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+    const isChrome = /Chrome\//i.test(ua) && !/SamsungBrowser|EdgA|OPR|UCBrowser/i.test(ua);
     const isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     let dismissed = false;
     try {
@@ -762,7 +765,7 @@
       // Ignore storage errors
     }
 
-    if (isSamsung && isDark && !dismissed) {
+    if ((isSamsung || (isAndroid && !isChrome && isDark)) && !dismissed) {
       if (chromeBtn && /^https?:$/i.test(location.protocol)) {
         const scheme = location.protocol.replace(":", "");
         chromeBtn.href =
