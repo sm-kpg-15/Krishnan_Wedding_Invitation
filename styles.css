@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light only;
+  color-scheme: light dark;
   --gold-light: #fff1c2;
   --gold: #d6af49;
   --gold-deep: #8c6318;
@@ -31,7 +31,22 @@ body,
 img,
 svg,
 canvas {
-  color-scheme: light only;
+  color-scheme: light dark;
+  forced-color-adjust: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --gold-light: #fff1c2;
+    --gold: #d6af49;
+    --gold-deep: #8c6318;
+    --peacock-dark: #072930;
+    --peacock-teal: #116f75;
+    --maroon-ink: #6d1f24;
+    --charcoal-ink: #1e1c1a;
+    --muted-ink: #54493f;
+    --cream: #faf3e3;
+  }
 }
 
 html,
