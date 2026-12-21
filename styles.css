@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light only;
   --gold-light: #fff1c2;
   --gold: #d6af49;
   --gold-deep: #8c6318;
@@ -21,6 +22,16 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html,
+body,
+.royal-stage,
+.invite-page,
+img,
+svg,
+canvas {
+  color-scheme: light only;
 }
 
 html,
